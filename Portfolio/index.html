@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibrahim Abdullah - Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: #ffffff; color: #333; }
+        
+        nav { background-color: #000; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 15px 50px; position: sticky; top: 0; z-index: 100; }
+        nav .logo { font-size: 1.2rem; font-weight: bold; }
+        nav ul { list-style: none; display: flex; gap: 20px; }
+        nav ul li a { color: #a3d9c9; text-decoration: none; font-size: 0.9rem; transition: 0.3s; cursor: pointer; }
+        nav ul li a:hover { color: #fff; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+        .hero { display: flex; align-items: center; gap: 40px; margin-bottom: 50px; }
+        
+        .hero img { width: 300px; height: 350px; object-fit: cover; border-radius: 5px; border: 1px solid #ddd; background-color: #f0f0f0; }
+        
+        .hero-text h2 { font-size: 1.5rem; margin-bottom: 15px; color: #222; }
+        .hero-text p { font-size: 1rem; line-height: 1.6; color: #555; margin-bottom: 25px; }
+        .btn-resume { display: inline-block; background-color: #2c4a47; color: #fff; padding: 10px 25px; text-decoration: none; border-radius: 4px; font-size: 0.9rem; transition: 0.3s; }
+        .btn-resume:hover { background-color: #1a2e2b; }
+
+        .cards-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+        .card { padding: 50px 20px; text-align: center; color: #fff; cursor: pointer; transition: 0.3s; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 300px; }
+        .card:hover { opacity: 0.9; transform: translateY(-5px); }
+        .card-icon { font-size: 3rem; margin-bottom: 20px; }
+        .card h3 { font-size: 1rem; margin-bottom: 15px; font-weight: normal; }
+        .card p { font-size: 0.8rem; line-height: 1.4; margin-bottom: 20px; }
+        .read-more { text-decoration: underline; font-size: 0.8rem; color: #fff; margin-top: auto; }
+
+        .card.black { background-color: #000; }
+        .card.gray { background-color: #7f7f7f; }
+        .card.light { background-color: #f4f4f4; color: #333; }
+        .card.light .read-more { color: #333; }
+        .card.green { background-color: #66c2a5; }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .inner-page h1 { color: #2c4a47; margin-bottom: 20px; border-bottom: 2px solid #66c2a5; padding-bottom: 10px; }
+        .inner-page h3 { margin: 20px 0 10px; color: #333; }
+        .inner-page ul { margin-left: 20px; line-height: 1.8; color: #555; }
+        .inner-page p { line-height: 1.8; color: #555; margin-bottom: 15px; }
+        .back-btn { display: inline-block; margin-top: 30px; background-color: #2c4a47; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; }
+            .cards-container { grid-template-columns: 1fr; }
+            nav { flex-direction: column; gap: 10px; padding: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Ibrahim Abdullah</div>
+        <ul>
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('program')">Program Development</a></li>
+            <li><a onclick="showPage('experience')">Experience</a></li>
+            <li><a onclick="showPage('professional')">Professional Development</a></li>
+            <li><a onclick="showPage('academics')">Academics</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <!-- الصفحة الرئيسية -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <img src="profile.png" alt="Ibrahim Abdullah">
+                
+                <div class="hero-text">
+                    <h2>HI!</h2>
+                    <p>I am a student at Jazan University majoring in Web Development. I am passionate about building websites and learning modern web technologies. Throughout my studies, I have developed skills in HTML, CSS, JavaScript, and problem-solving. I enjoy turning ideas into real, working web pages and continuously improving my coding skills. In my free time, I like exploring new tech tools and reading about web design trends.</p>
+                    <a href="#" class="btn-resume">Download Resume</a>
+                </div>
+            </div>
+
+            <div class="cards-container">
+                <div class="card black" onclick="showPage('program')">
+                    <div>
+                        <div class="card-icon">📖</div>
+                        <h3>Program Development</h3>
+                        <p>What I am most passionate about. Talks about my personal development, books that have shaped who I am today, and some insight into my mindset.</p>
+                    </div>
+                    <span class="read-more">Read More ></span>
+                </div>
+
+                <div class="card gray" onclick="showPage('experience')">
+                    <div>
+                        <div class="card-icon">💼</div>
+                        <h3>Experience</h3>
+                        <p>List of my professional experience including internships I have done. Talks about my tasks, my challenges, and what I learned.</p>
+                    </div>
+                    <span class="read-more">Read More ></span>
+                </div>
+
+                <div class="card light" onclick="showPage('professional')">
+                    <div>
+                        <div class="card-icon">💬</div>
+                        <h3>Professional Development</h3>
+                        <p>Displays some of my side projects. Talks about past entrepreneurial activities, freelancing jobs, and volunteer work. Also goes over what I have learned from them.</p>
+                    </div>
+                    <span class="read-more">Read More ></span>
+                </div>
+
+                <div class="card green" onclick="showPage('academics')">
+                    <div>
+                        <div class="card-icon">✏️</div>
+                        <h3>Academics</h3>
+                        <p>Lists all of the courses I have taken, my studies abroad experience, and some examples of assignments I have done in college.</p>
+                    </div>
+                    <span class="read-more">Read More ></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة التطوير الشخصي -->
+        <div id="program" class="page inner-page">
+            <h1>Program Development</h1>
+            <p>This section tracks my personal and skill growth during the term.</p>
+            <h3>Skills I have developed:</h3>
+            <ul>
+                <li>HTML, CSS, and JavaScript fundamentals</li>
+                <li>Problem-solving and debugging</li>
+                <li>Time management and self-learning</li>
+                <li>Teamwork and communication</li>
+            </ul>
+            <h3>Books / Resources that influenced me:</h3>
+            <ul>
+                <li>"Eloquent JavaScript" by Marijn Haverbeke</li>
+                <li>Online tutorials and documentation (MDN Web Docs)</li>
+            </ul>
+            <h3>Workshops & Courses:</h3>
+            <ul>
+                <li>Online course in Web Development Fundamentals</li>
+                <li>Workshop on responsive web design</li>
+            </ul>
+            <h3>Reflection:</h3>
+            <p>Through this program, I learned that continuous learning is essential in web development because technology changes quickly. I faced challenges in understanding complex JavaScript concepts, but I learned how to break problems into smaller parts and practice regularly. In the future, I plan to deepen my skills in front-end frameworks and build more real projects.</p>
+            <a class="back-btn" onclick="showPage('home')">← Back to Home</a>
+        </div>
+
+        <!-- صفحة الخبرة -->
+        <div id="experience" class="page inner-page">
+            <h1>Experience</h1>
+            <p>A list of my academic and personal experience in web development.</p>
+            <h3>1. Jazan University — Student Web Projects (2023 – Present)</h3>
+            <ul>
+                <li>Built simple web pages using HTML, CSS, and JavaScript</li>
+                <li>Worked on team assignments and presented results</li>
+                <li><strong>What I learned:</strong> I learned how to turn requirements into working web pages and how to collaborate with teammates.</li>
+            </ul>
+            <h3>2. Personal Learning Projects (2024 – Present)</h3>
+            <ul>
+                <li>Created small practice websites and UI layouts</li>
+                <li>Practiced responsive design and clean code</li>
+                <li><strong>What I learned:</strong> I learned the importance of patience, testing, and improving code step by step.</li>
+            </ul>
+            <h3>Reflection:</h3>
+            <p>My experience taught me the importance of responsibility and teamwork. I learned how to solve problems independently and how to keep improving my work.</p>
+            <a class="back-btn" onclick="showPage('home')">← Back to Home</a>
+        </div>
+
+        <!-- صفحة التطوير المهني (تم حذف اللينكد إن) -->
+        <div id="professional" class="page inner-page">
+            <h1>Professional Development</h1>
+            <p>This section displays some of my personal projects, professional profiles, and certifications.</p>
+            <h3>Projects:</h3>
+            <ul>
+                <li><strong>Personal Portfolio Website:</strong> A simple website to showcase my skills and projects.</li>
+                <li><strong>Responsive Landing Page:</strong> A practice project focused on mobile-friendly design.</li>
+            </ul>
+            <h3>Certificates:</h3>
+            <ul>
+                <li>Certificate in Web Development Fundamentals (Online)</li>
+                <li>Certificate in HTML & CSS (Online)</li>
+            </ul>
+            <h3>Reflection:</h3>
+            <p>Working on these projects helped me improve my creativity and problem-solving skills. I learned how to turn ideas into real web pages and how to present my work professionally.</p>
+            <a class="back-btn" onclick="showPage('home')">← Back to Home</a>
+        </div>
+
+        <!-- صفحة الأكاديمي -->
+        <div id="academics" class="page inner-page">
+            <h1>Academics</h1>
+            <p>A list of the courses I have taken during my studies, along with examples of projects completed in each course.</p>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                <tr style="background-color: #66c2a5; color: #fff;">
+                    <th style="padding: 12px; text-align: left; border: 1px solid #ccc;">Course</th>
+                    <th style="padding: 12px; text-align: left; border: 1px solid #ccc;">Project / Work</th>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ccc;">Web Design Fundamentals</td>
+                    <td style="padding: 12px; border: 1px solid #ccc;">Built a simple multi-page website</td>
+                </tr>
+                <tr style="background-color: #f9f9f9;">
+                    <td style="padding: 12px; border: 1px solid #ccc;">JavaScript Programming</td>
+                    <td style="padding: 12px; border: 1px solid #ccc;">Created interactive web features</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ccc;">Database Systems</td>
+                    <td style="padding: 12px; border: 1px solid #ccc;">Designed a basic database for a project</td>
+                </tr>
+                <tr style="background-color: #f9f9f9;">
+                    <td style="padding: 12px; border: 1px solid #ccc;">Internet Technologies</td>
+                    <td style="padding: 12px; border: 1px solid #ccc;">Research on modern web standards</td>
+                </tr>
+            </table>
+            <h3>Reflection:</h3>
+            <p>My academic courses gave me a strong foundation in web development. The most valuable thing I learned was how to design, build, and test web pages from scratch.</p>
+            <a class="back-btn" onclick="showPage('home')">← Back to Home</a>
+        </div>
+
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
